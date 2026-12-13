@@ -277,3 +277,8 @@ section { scroll-margin-top: 80px; }
   .cta { padding: 52px 24px; border-radius: 20px; }
   .quote.feature blockquote { font-size: 24px; }
 }
+
+/* 2026-12-13: the three plans and the worries each plan answers. */
+.outcome .worry { font-style: italic; opacity: .75; margin: 0 0 6px; }
+.step .plan-name { font-size: 1.6em; margin: 2px 0 6px; }
+.step .plan-target { font-weight: 600; margin: 0 0 8px; }
