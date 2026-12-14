@@ -46,11 +46,11 @@
           <a class="division-pill" href="https://pcobookkeepers.com/services/profit-lab/">
             <span class="dot"></span> A division of PCO Bookkeepers
           </a>
-          <h1>You could be making <em>20–30% more</em> profit.</h1>
+          <h1>Price increases that protect your margins, <em>done for you</em>.</h1>
         </div>
         <div class="hero-side">
-          <p class="lede">Price increases that protect your margins, done for you. We give every customer a target
-            price, move each one toward it at a safe pace, and enter every price for you.</p>
+          <p class="lede">We set a target price for every customer. Each raise brings them a safe step closer to it,
+            and we enter every new price for you.</p>
           <div class="hero-actions">
             <a href="https://calendar.app.google/a2xBWikq7P1zEmWA8" class="btn btn-primary">
               Book your free pricing check
@@ -103,8 +103,29 @@
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow">How it works</p>
-          <h2>Price increases that run like clockwork</h2>
+          <h2>A raise that fits each customer</h2>
+          <p class="lede">The further a customer is below their target price, the bigger the raise. A customer
+            already at target gets no raise. The same 5% for everyone leaves the first one too low and pushes the
+            last one too high.</p>
         </div>
+        <div class="steps fit">
+          <div class="step reveal">
+            <p class="meta">Far below target</p>
+            <h3 class="plan-name">+12%</h3>
+            <p>A bigger raise.</p>
+          </div>
+          <div class="step reveal">
+            <p class="meta">A little below</p>
+            <h3 class="plan-name">+5%</h3>
+            <p>A small raise.</p>
+          </div>
+          <div class="step reveal">
+            <p class="meta">At target</p>
+            <h3 class="plan-name">Skip</h3>
+            <p>No raise.</p>
+          </div>
+        </div>
+        <h3 class="sub-head reveal">Then it runs like clockwork</h3>
         <div class="steps">
           <div class="step reveal">
             <div class="step-num">1</div>
@@ -122,7 +143,7 @@
             <div class="step-num">3</div>
             <h3>We run the plan</h3>
             <p class="meta">0 meetings</p>
-            <p>We update prices in your CRM, send the customer letters and emails, and track cancellations.</p>
+            <p>We update prices in your CRM and track cancellations. We can also send the customer letters and emails for you.</p>
           </div>
         </div>
       </div>
@@ -184,13 +205,13 @@
             <p class="meta">Catch Up, plus</p>
             <h3 class="plan-name">Keep Up</h3>
             <p class="plan-target">A rate card we build with you</p>
-            <p>We work out what your prices should be from your costs, and check it every year so your margins hold.</p>
+            <p>Built from your costs, so your margins hold as costs rise. Commercial accounts priced by cost.</p>
           </div>
           <div class="step reveal">
             <p class="meta">Keep Up, plus</p>
             <h3 class="plan-name">Boost</h3>
             <p class="plan-target">A personal price for each customer</p>
-            <p>Set from what each customer costs you to serve and what your local market charges.</p>
+            <p>Set from what each one costs you to serve, up to a market ceiling. A deeper commercial review.</p>
           </div>
         </div>
       </div>
@@ -203,6 +224,13 @@
           <p class="eyebrow">Results</p>
           <h2>What Pest Profit Labs clients are seeing</h2>
         </div>
+
+        <div class="bignums reveal">
+          <div class="bignum"><span class="n">54,005</span><span class="l">customers raised</span></div>
+          <div class="bignum"><span class="n">$2.9 million</span><span class="l">a year added, at the new prices</span></div>
+          <div class="bignum"><span class="n">&lt;1%</span><span class="l">cancellation impact</span></div>
+        </div>
+        <p class="bignote reveal">2026, across every owner we work with.</p>
 
         <div class="outcomes reveal">
           <div class="outcome">
@@ -227,20 +255,6 @@
           </div>
         </div>
 
-        <div class="quotes" style="margin-top: 20px;">
-          <figure class="quote feature reveal">
-            <blockquote>“Overnight, we generated an additional <span class="figure">$78,000</span> in recurring revenue — and we have yet to touch our smaller clients and our residential clients.”</blockquote>
-            <figcaption class="who"><strong>Zack Broder</strong>Vice President, BHB Pest Elimination</figcaption>
-          </figure>
-          <figure class="quote reveal">
-            <blockquote>“It ends the debate over whether to do flat rates or percentages, and it gives us real confidence walking into pricing conversations with big clients.”</blockquote>
-            <figcaption class="who"><strong>Andy Nieves</strong>Vice President, BHB Pest Elimination</figcaption>
-          </figure>
-          <figure class="quote reveal">
-            <blockquote>“Working with Profit Lab was my favorite project of the year.”</blockquote>
-            <figcaption class="who"><strong>Don Hamilton</strong>CEO, Prodigy Pest Solutions</figcaption>
-          </figure>
-        </div>
       </div>
     </section>
 
@@ -420,7 +434,7 @@
     var sorted = accounts.map(function (a, idx) { return idx; })
       .sort(function (x, y) { return accounts[y].dataPct - accounts[x].dataPct; });
 
-    var TIER_LABEL = { red: 'Badly underpriced', amber: 'Somewhat underpriced', hold: 'About right' };
+    var TIER_LABEL = { red: 'Far below target', amber: 'A little below', hold: 'At target' };
     var rects = [], yFn = null, annotEl = null;
 
     function render() {
@@ -464,7 +478,7 @@
         var s = spans[t];
         if (!s) return;
         var cx = padL + ((s.from + s.to + 1) / 2) * step;
-        var label = narrow ? TIER_LABEL[t].replace('Somewhat underpriced', 'Somewhat under').replace('Badly underpriced', 'Badly under') : TIER_LABEL[t];
+        var label = narrow ? TIER_LABEL[t].replace('Far below target', 'Far below') : TIER_LABEL[t];
         svg.appendChild(el('text', { x: cx, y: H - 22, 'text-anchor': 'middle', 'class': 'band-label' }, label));
         svg.appendChild(el('text', { x: cx, y: H - 8, 'text-anchor': 'middle', 'class': 'tick-label' },
           s.n + (narrow ? '%' : '% of accounts')));

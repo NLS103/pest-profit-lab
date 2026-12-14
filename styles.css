@@ -282,3 +282,13 @@ section { scroll-margin-top: 80px; }
 .outcome .worry { font-style: italic; opacity: .75; margin: 0 0 6px; }
 .step .plan-name { font-size: 1.6em; margin: 2px 0 6px; }
 .step .plan-target { font-weight: 600; margin: 0 0 8px; }
+
+/* 2026-12-13: the three 2026 figures in place of the client quotes; the fit trio and its sub-head under How it works. */
+.bignums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.bignum { background: var(--emerald-dark); color: var(--paper); border-radius: var(--radius); padding: 34px 32px 30px; display: flex; flex-direction: column; gap: 10px; }
+.bignum .n { font-family: var(--display); font-size: clamp(38px, 4.6vw, 58px); line-height: 1; letter-spacing: -0.02em; color: var(--white); white-space: nowrap; }
+.bignum .l { font-size: 16px; color: var(--emerald-mist); }
+.bignote { margin: 14px 0 28px; font-size: 14px; color: var(--ink-muted); }
+.steps.fit .plan-name { font-family: var(--display); font-size: 2.6em; line-height: 1; margin: 6px 0 8px; color: var(--emerald); }
+.sub-head { margin: 44px 0 18px; font-size: 22px; }
+@media (max-width: 960px) { .bignums { grid-template-columns: 1fr; } }
